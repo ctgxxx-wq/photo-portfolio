@@ -78,7 +78,7 @@ git push -u origin main
 
 In your repository: **Settings → Pages → Build and deployment → Source: “GitHub Actions”**.
 
-> The very first workflow run (started when the repository was created) usually fails with a red ✗ and a message like *“Get Pages site failed”* —
+> The very first workflow run (started when the repository was created) usually fails with a red ✗ and a message like *“Creating Pages deployment failed … Ensure GitHub Pages has been enabled”* —
 > GitHub Pages was not switched on yet. That's normal. After you set the source above, open **Actions → Publish website → Run workflow**
 > (or simply save any change); it turns green.
 
@@ -436,7 +436,7 @@ Lower `images.quality` or remove `2400` from `images.widths` to save space.
 |---|---|
 | Actions run is red | Open it → read the red error; it usually names the file and line. Typical: wrong indentation in a `.yml`, or a private gallery without `password:`. |
 | “Pages” source option missing / site 404 | Settings → Pages → Source must be **GitHub Actions**. Private repo on a free account? → [docs/private-source-public-site.md](docs/private-source-public-site.md). |
-| First Actions run is red (“Get Pages site failed”, “Not Found”) | Pages isn't switched on yet. Do [Step 3](#step-3--turn-on-github-pages), then Actions → *Publish website* → *Run workflow*. |
+| First Actions run is red (“Creating Pages deployment failed”, “HttpError: Not Found”) — only the *deploy* step | Pages isn't switched on yet. Do [Step 3](#step-3--turn-on-github-pages), then Actions → *Publish website* → *Run workflow*. |
 | Site shows no styling / broken links | Open the address with the trailing `/`; set `url:` in `site.yml` only if you use a custom domain. |
 | My new photos don't show | Photos must be directly inside the gallery folder (not a sub-folder); JPG/PNG/WebP/AVIF/TIFF. |
 | Menu item does nothing | The `link:` must match a page file name (`about` for `about.md`) or a folder under `galleries/`. |
