@@ -26,7 +26,7 @@ Think Adobe Portfolio, but you own every file.
 1. [Quick start (≈ 10 minutes)](#1-quick-start)
 2. [Adding photos & galleries](#2-adding-photos--galleries)
 3. [Private client galleries](#3-private-client-galleries)
-4. [Editing your site: three ways](#4-editing-your-site-three-ways)
+4. [Editing your site: four ways](#4-editing-your-site-four-ways)
 5. [Home page, menu, pages, journal](#5-home-page-menu-pages-journal)
 6. [Templates, colours, fonts](#6-templates-colours-fonts)
 7. [Contact form](#7-contact-form)
@@ -84,7 +84,10 @@ In your repository: **Settings → Pages → Build and deployment → Source: �
 
 ### Step 4 — Make it yours
 
-On GitHub, open `content/site.yml`, click the ✏️ pencil icon, change the title, your name, e-mail, social links…
+**Easiest:** use the visual editor in your browser — see [4A](#a-the-studio-in-your-browser--nothing-to-install-recommended)
+(*Code → Codespaces → Create codespace*). You can pick a template, colours and fonts, edit all texts and add photos there.
+
+Or, for a quick text change: on GitHub, open `content/site.yml`, click the ✏️ pencil icon, change the title, your name, e-mail, social links…
 then **Commit changes**. (Every line has a comment explaining it.)
 
 **Remove the demo content** (abstract placeholder pictures, demo galleries, sample journal post, made-up testimonials):
@@ -141,7 +144,7 @@ content/
 2. Open the new folder → **Add file → Upload files** → drag your photos in → **Commit**.
 
 That's all — the gallery appears in the menu drop-down and on the Portfolio page.
-(With the [visual editor](#4-editing-your-site-three-ways) it's just “New gallery” + drag & drop.)
+(With the [visual editor](#4-editing-your-site-four-ways) it's just “New gallery” + drag & drop.)
 
 ### What photos should I upload?
 
@@ -255,17 +258,35 @@ GitHub Pages can't check passwords on a server, so the gallery is **encrypted be
 
 ---
 
-## 4. Editing your site: three ways
+## 4. Editing your site: four ways
 
-All three edit the same files, so you can mix them.
+All of them edit the same files, so you can mix them.
 
-### A) Right on GitHub (nothing to install)
+### A) The Studio in your browser — nothing to install (recommended)
 
-Open a file → ✏️ → edit → **Commit**. Upload photos with **Add file → Upload files**. Best for quick text changes.
+You get the full visual editor with live preview inside your web browser, using GitHub's free **Codespaces**. No Node.js, no terminal, no Git.
 
-### B) The Studio — visual editor with live preview (recommended)
+1. Open your repository on GitHub.
+2. Click the green **Code** button → tab **Codespaces** → **Create codespace on main**.
+3. Wait 1–2 minutes (the first time). A new browser tab with **Studio** opens by itself.
+   If it doesn't: in the codespace, open the **Ports** tab at the bottom and click the 🌐 next to port **4321**.
+4. Edit on the left, watch the site on the right. When you are happy, click **Publish** (top right) — your live site updates in about a minute.
 
-Runs **on your computer only** (nothing is uploaded until you press *Publish*).
+Good to know:
+
+- **It's free:** a GitHub Free account includes **120 core-hours per month** — about 60 hours of editing on the small machine this uses.
+  Codespaces switches itself off after 30 idle minutes; your unpublished changes are kept for a while, and you can reopen the same codespace under **Code → Codespaces**.
+- **Photos:** in Studio → Galleries, drag them into the browser window.
+- **Keep the editor private:** don't change the visibility of port 4321 to *Public* — anyone with that link could edit your site.
+- When you are done, you can stop it: **Code → Codespaces → ⋯ → Stop codespace** (or just close the tab and wait 30 minutes).
+
+### B) Right on GitHub (nothing to install, text only)
+
+Open a file → ✏️ → edit → **Commit**. Upload photos with **Add file → Upload files**. Best for quick text changes, but there is no live preview.
+
+### C) The Studio on your own computer
+
+Same editor, running on your computer (nothing is uploaded until you press *Publish*). Needs a one-time setup:
 
 1. Install [Node.js](https://nodejs.org) (the “LTS” version) and [Git](https://git-scm.com/downloads) once.
 2. Download your repository: on GitHub **Code → Open with GitHub Desktop** (or `git clone <address>`).
@@ -274,18 +295,21 @@ Runs **on your computer only** (nothing is uploaded until you press *Publish*).
    npm install
    npm start
    ```
-4. Your browser opens **Studio**: edit on the left, see the site on the right (desktop / tablet / phone view).
-   - **Design** — pick a template, colour palette, colours, fonts, template options
-   - **Site** — name, logo, social links, contact, SEO image
-   - **Menu** — add, re-order, rename items
-   - **Home** — add/re-order/edit sections (hero, gallery cards, featured photos, text, testimonials…)
-   - **Pages** — About, Services, Contact… and Journal posts
-   - **Galleries** — drag & drop photos, captions, cover, order, layout, private galleries with password generator
-   - **Publish** — one button: saves with git and pushes to GitHub → the site updates in ~1 minute
+4. Your browser opens **Studio**.
+
+### What the Studio can do
+
+- **Design** — pick a template, colour palette, colours, fonts, template options
+- **Site** — name, logo, social links, contact, SEO image
+- **Menu** — add, re-order, rename items
+- **Home** — add/re-order/edit sections (hero, gallery cards, featured photos, text, testimonials…)
+- **Pages** — About, Services, Contact… and Journal posts
+- **Galleries** — drag & drop photos, captions, cover, order, layout, private galleries with password generator
+- **Publish** — one button: saves with git and pushes to GitHub → the site updates in ~1 minute
 
 Changes are saved to your files instantly. Deleted photos/pages are moved to a `.trash` folder, never erased.
 
-### C) Any text editor
+### D) Any text editor
 
 Edit the files in `content/` with VS Code etc. and use `npm run dev` for the preview (or `npm run build`, then open `dist/`).
 

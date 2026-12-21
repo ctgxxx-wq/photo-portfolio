@@ -1,0 +1,18 @@
+{
+  // Lets you edit your portfolio in the browser with nothing to install:
+  // GitHub → green "Code" button → "Codespaces" → "Create codespace on main". See README → "Easiest way to edit".
+  "name": "Portfolio Studio",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "hostRequirements": { "cpus": 2 },
+  "postCreateCommand": "npm ci",
+  "postAttachCommand": "npm run dev",
+  "forwardPorts": [4321],
+  "portsAttributes": {
+    "4321": { "label": "Studio (your website editor)", "onAutoForward": "notify" }
+  },
+  "customizations": {
+    "vscode": {
+      "settings": { "workbench.startupEditor": "none", "workbench.editor.restoreViewState": false }
+    }
+  }
+}

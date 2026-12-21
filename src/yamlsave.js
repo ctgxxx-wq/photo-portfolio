@@ -25,6 +25,8 @@ export function saveYaml(file, obj) {
   for (const k of Object.keys(obj)) mergeInto(doc, doc.contents, k, obj[k])
   for (const item of [...doc.contents.items]) { const k = YAML.isScalar(item.key) ? item.key.value : item.key; if (!(k in obj)) doc.contents.delete(k) }
   ensureDir(path.dirname(file))
-  fs.writeFileSync(file, doc.toString({ lineWidth: 0 }))
+  // The YAML library can attach a trailing comment to the end of the previous list and indent it; section dividers (# ─── …) always belong at the left edge.
+  const text = doc.toString({ lineWidth: 0 }).replace(/^[ \t]+(# ─── )/gm, '$1')
+  fs.writeFileSync(file, text)
 }
 

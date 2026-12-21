@@ -241,13 +241,21 @@ function serveFile(res, file, extra = {}) {
   fs.createReadStream(file).pipe(res)
 }
 
+// Inside GitHub Codespaces the port is reachable at https://<codespace>-<port>.<domain> (private to the owner by default).
+// That one exact address is accepted in addition to localhost.
+const IN_CODESPACE = process.env.CODESPACES === 'true'
+const forwardedHost = (port) => (IN_CODESPACE && process.env.CODESPACE_NAME && process.env.GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN
+  ? `${process.env.CODESPACE_NAME}-${port}.${process.env.GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}` : null)
+
 export async function startStudio({ port = 4321, open = true } = {}) {
   const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost')
     // only this computer, only our own pages (blocks DNS-rebinding and cross-site requests)
-    const hostOk = /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(req.headers.host || '')
+    const fwd = forwardedHost(actual)
+    const hostOk = /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(req.headers.host || '') || (!!fwd && req.headers.host === fwd)
     if (!hostOk) { res.writeHead(403); return res.end('Forbidden') }
-    if (req.method !== 'GET' && (req.headers['x-studio'] !== '1' || (req.headers.origin && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(req.headers.origin)))) { res.writeHead(403); return res.end('Forbidden') }
+    const originOk = (o) => /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o) || (!!fwd && o === `https://${fwd}`)
+    if (req.method !== 'GET' && (req.headers['x-studio'] !== '1' || (req.headers.origin && !originOk(req.headers.origin)))) { res.writeHead(403); return res.end('Forbidden') }
 
     if (url.pathname === '/__events') {
       res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store', connection: 'keep-alive' })
@@ -295,9 +303,11 @@ export async function startStudio({ port = 4321, open = true } = {}) {
   }
   watch()
   await rebuild()
-  const studioUrl = `http://localhost:${actual}/__studio/`
-  console.log(`\n  Studio is running:  ${studioUrl}\n  Live site preview:  http://localhost:${actual}/\n  (press Ctrl+C to stop)\n`)
-  if (open) {
+  const fwdNow = forwardedHost(actual)
+  const studioUrl = fwdNow ? `https://${fwdNow}/__studio/` : `http://localhost:${actual}/__studio/`
+  console.log(`\n  Studio is running:  ${studioUrl}\n  Live site preview:  ${studioUrl.replace('__studio/', '')}\n  (press Ctrl+C to stop)\n`)
+  if (IN_CODESPACE && process.env.BROWSER) execFile(process.env.BROWSER, [studioUrl], () => {}) // opens a tab in your own browser
+  if (open && !IN_CODESPACE) {
     const cmd = process.platform === 'darwin' ? ['open', [studioUrl]] : process.platform === 'win32' ? ['cmd', ['/c', 'start', '', studioUrl]] : ['xdg-open', [studioUrl]]
     execFile(cmd[0], cmd[1], () => {})
   }
