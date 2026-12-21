@@ -257,6 +257,13 @@ export async function startStudio({ port = 4321, open = true } = {}) {
     const originOk = (o) => /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o) || (!!fwd && o === `https://${fwd}`)
     if (req.method !== 'GET' && (req.headers['x-studio'] !== '1' || (req.headers.origin && !originOk(req.headers.origin)))) { res.writeHead(403); return res.end('Forbidden') }
 
+    // easy to type: /studio opens the editor. In Codespaces the plain address opens the editor too
+    // (the preview inside the editor and the "Open site" link use ?site so they still show the website).
+    if (url.pathname === '/studio' || url.pathname === '/studio/' ||
+        (IN_CODESPACE && url.pathname === '/' && !url.searchParams.has('site') && req.headers['sec-fetch-dest'] === 'document')) {
+      res.writeHead(302, { location: '/__studio/' }); return res.end()
+    }
+
     if (url.pathname === '/__events') {
       res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store', connection: 'keep-alive' })
       res.write(`data: ${JSON.stringify(status.type === 'reload' ? { type: 'ok' } : status)}\n\n`) // never replay 'reload' (would loop)
