@@ -1,0 +1,12 @@
+title: Travel Stories
+description: Dunes, fjords and mountain passes — notes from the road.
+date: 2025-03-02
+location: Namibia · Norway · Alps
+layout: grid
+columns: 3
+grid_ratio: "3/2"
+captions: below
+photos:
+  - { file: 01-dunes.jpg, caption: "Dune 45 at sunrise" }
+  - { file: 02-fjord.jpg, caption: "A still morning on the fjord" }
+  - { file: 03-pine-forest.jpg, caption: "Pine forest, early mist" }

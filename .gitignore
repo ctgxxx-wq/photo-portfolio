@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.dev/
+.dev-next/
+.dev-old/
+.cache/
+.trash/
+.DS_Store
+*.log

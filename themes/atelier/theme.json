@@ -1,0 +1,22 @@
+{
+  "name": "Atelier",
+  "description": "Light, airy and editorial. Centered logo, elegant serif headings, lots of white space. Great for weddings and portraits.",
+  "defaults": {
+    "colors": { "bg": "#faf8f5", "fg": "#1f1d1a", "accent": "#8a6a47" },
+    "fonts": { "heading": "cormorant-garamond", "body": "jost" }
+  },
+  "gallery": { "layout": "masonry", "columns": 3, "ratio": "4/3" },
+  "palettes": [
+    { "name": "Ivory",  "colors": { "bg": "#faf8f5", "fg": "#1f1d1a", "accent": "#8a6a47" } },
+    { "name": "Paper",  "colors": { "bg": "#ffffff", "fg": "#141414", "accent": "#141414" } },
+    { "name": "Sage",   "colors": { "bg": "#f3f5f0", "fg": "#1f261e", "accent": "#5d7a58" } },
+    { "name": "Blush",  "colors": { "bg": "#fbf4f1", "fg": "#2c1f1f", "accent": "#b1685b" } },
+    { "name": "Sand",   "colors": { "bg": "#efe9df", "fg": "#2a2620", "accent": "#a0623a" } }
+  ],
+  "options": [
+    { "key": "gap", "label": "Photo spacing", "type": "range", "min": 2, "max": 40, "step": 2, "default": 14, "unit": "px" },
+    { "key": "headerAlign", "label": "Header layout", "type": "select", "default": "center", "choices": [["center", "Logo centered, menu below"], ["left", "Logo left, menu right"]] },
+    { "key": "heroText", "label": "Hero text", "type": "select", "default": "center", "choices": [["center", "Centered"], ["left", "Bottom left"]] },
+    { "key": "corners", "label": "Corners", "type": "select", "default": "square", "choices": [["square", "Square"], ["soft", "Soft"]] }
+  ]
+}

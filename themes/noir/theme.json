@@ -1,0 +1,22 @@
+{
+  "name": "Noir",
+  "description": "Dark and cinematic. Fixed sidebar navigation on desktop, full-bleed hero and image cards. Makes photos glow.",
+  "defaults": {
+    "colors": { "bg": "#0d0d0e", "fg": "#eceae6", "accent": "#c8a26b" },
+    "fonts": { "heading": "jost", "body": "inter" }
+  },
+  "gallery": { "layout": "justified", "columns": 3, "ratio": "3/2" },
+  "palettes": [
+    { "name": "Midnight",   "colors": { "bg": "#0d0d0e", "fg": "#eceae6", "accent": "#c8a26b" } },
+    { "name": "Graphite",   "colors": { "bg": "#1b1c1e", "fg": "#e9e9e7", "accent": "#7fb5a6" } },
+    { "name": "Deep Navy",  "colors": { "bg": "#0b1424", "fg": "#e8edf5", "accent": "#e0b15c" } },
+    { "name": "Pure Black", "colors": { "bg": "#000000", "fg": "#ffffff", "accent": "#ffffff" } },
+    { "name": "Daylight",   "colors": { "bg": "#f4f3f0", "fg": "#171717", "accent": "#b5483a" } }
+  ],
+  "options": [
+    { "key": "gap", "label": "Photo spacing", "type": "range", "min": 0, "max": 30, "step": 2, "default": 6, "unit": "px" },
+    { "key": "sidebar", "label": "Sidebar width", "type": "range", "min": 220, "max": 360, "step": 10, "default": 280, "unit": "px" },
+    { "key": "cardStyle", "label": "Gallery cards", "type": "select", "default": "overlay", "choices": [["overlay", "Title over image"], ["below", "Title below image"]] },
+    { "key": "uppercase", "label": "Headings in capitals", "type": "select", "default": "yes", "choices": [["yes", "Yes"], ["no", "No"]] }
+  ]
+}

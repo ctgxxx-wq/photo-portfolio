@@ -1,0 +1,6 @@
+{
+  "note": "Lists the demo files that 'npm run fresh' removes. Delete this file to keep them for good.",
+  "galleries": ["golden-hour-weddings", "travel-stories", "portraits", "client-demo-k7x2"],
+  "media": ["hero-1.jpg", "hero-2.jpg", "hero-3.jpg", "about.jpg"],
+  "journal": ["hello-world.md"]
+}

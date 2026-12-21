@@ -1,0 +1,22 @@
+# ──────────────────────────────────────────────────────────────────────────
+#  PRIVATE CLIENT GALLERY (demo)   → open it at  /client/client-demo-k7x2/
+#  Demo password: welcome-to-the-demo
+#  Not listed in the menu, on the home page or in search engines.
+#  Photos and captions are ENCRYPTED in the published site.
+# ──────────────────────────────────────────────────────────────────────────
+visibility: private
+title: Anna & Tom — Wedding
+show_title: false                    # true = show the title already on the password page (default: hidden until unlocked)
+photo_downloads: true                # clients can save single photos (JPEG) from the viewer. Set to false to switch it off.
+password: welcome-to-the-demo        # CHANGE THIS. Use 12+ characters, e.g. three random words.
+download: https://drive.google.com/file/d/REPLACE_WITH_YOUR_FILE_ID/view?usp=sharing
+download_label: Download all photos (ZIP)
+message: |
+  Dear Anna & Tom — thank you for letting me be part of your day!
+  Here is your preview gallery. Tap any photo to view it large.
+date: 2025-09-06
+location: Berlin
+layout: masonry
+photos:
+  - { file: "01.jpg", caption: "Getting ready" }
+  - { file: "02.jpg", caption: "The first look" }

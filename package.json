@@ -1,0 +1,24 @@
+{
+  "name": "photo-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A free, self-hosted photography portfolio builder for GitHub Pages: galleries, password-protected client galleries, themes and a visual editor.",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/studio.js",
+    "dev": "node scripts/studio.js --no-open",
+    "build": "node scripts/build.js",
+    "new-gallery": "node scripts/new-gallery.js",
+    "demo-images": "node scripts/make-demo-images.js",
+    "fresh": "node scripts/start-fresh.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "marked": "^18.4.2",
+    "sharp": "^0.35.6",
+    "yaml": "^2.9.1"
+  }
+}

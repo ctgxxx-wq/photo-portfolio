@@ -1,0 +1,46 @@
+# OPTIONAL — keep your source repository PRIVATE on a free GitHub account.
+#
+# GitHub Pages on a free account only works from PUBLIC repositories. This workflow lets you keep
+# this repository (originals, passwords, Drive links) private, and publish only the finished,
+# encrypted website to a second, public repository.
+#
+# Setup (once): see docs/private-source-public-site.md
+# Use: copy this file to .github/workflows/deploy.yml (replace the existing one), edit the 2 marked lines.
+name: Publish website (to public repo)
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+concurrency:
+  group: publish
+  cancel-in-progress: true
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/cache@v6
+        with:
+          path: .cache/images
+          key: images-${{ hashFiles('content/galleries/**', 'content/media/**') }}
+          restore-keys: images-
+      - run: npm ci
+      - run: npm run build
+        env:
+          REPO_IS_PRIVATE: "true"
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          deploy_key: ${{ secrets.ACTIONS_DEPLOY_KEY }}
+          external_repository: YOUR-GITHUB-NAME/YOUR-GITHUB-NAME.github.io   # <-- EDIT: the public repository
+          publish_branch: gh-pages
+          publish_dir: ./dist
+          force_orphan: true                                                  # keeps the public repo tiny

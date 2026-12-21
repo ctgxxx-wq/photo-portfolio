@@ -1,0 +1,7 @@
+title: Portraits
+description: A slideshow-style gallery — one photo at a time, with thumbnails.
+date: 2024-11-20
+layout: slideshow
+photos:
+  - { file: "01.jpg", caption: "Studio session, autumn" }
+  - { file: "02.jpg", caption: "Golden hour" }

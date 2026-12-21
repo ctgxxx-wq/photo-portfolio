@@ -1,0 +1,21 @@
+{
+  "name": "Gazette",
+  "description": "Editorial and confident, like a printed magazine: big masthead, fine rules, numbered stories and tall portrait covers. Great for storytellers and photo-journalists.",
+  "defaults": {
+    "colors": { "bg": "#f4f1ea", "fg": "#151515", "accent": "#b3261e" },
+    "fonts": { "heading": "bodoni-moda", "body": "libre-baskerville" }
+  },
+  "gallery": { "layout": "grid", "columns": 3, "ratio": "4/5" },
+  "palettes": [
+    { "name": "Newsprint", "colors": { "bg": "#f4f1ea", "fg": "#151515", "accent": "#b3261e" } },
+    { "name": "Bright",    "colors": { "bg": "#ffffff", "fg": "#0d0d0d", "accent": "#0d0d0d" } },
+    { "name": "Ink Blue",  "colors": { "bg": "#f6f4ef", "fg": "#0f1f3d", "accent": "#0f1f3d" } },
+    { "name": "Sepia",     "colors": { "bg": "#eadfcb", "fg": "#2b2118", "accent": "#8a3b1c" } },
+    { "name": "Night",     "colors": { "bg": "#14130f", "fg": "#ece6d8", "accent": "#d9a441" } }
+  ],
+  "options": [
+    { "key": "gap", "label": "Photo spacing", "type": "range", "min": 4, "max": 40, "step": 2, "default": 18, "unit": "px" },
+    { "key": "numbers", "label": "Numbers on gallery cards", "type": "select", "default": "yes", "choices": [["yes", "Yes (01, 02, 03…)"], ["no", "No"]] },
+    { "key": "masthead", "label": "Masthead size", "type": "select", "default": "large", "choices": [["large", "Large"], ["compact", "Compact"]] }
+  ]
+}

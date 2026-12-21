@@ -1,0 +1,21 @@
+{
+  "name": "Bloom",
+  "description": "Soft, romantic and warm. Arch-shaped pictures, italic serif headlines and gentle pastel palettes. Made for weddings, families and newborn work.",
+  "defaults": {
+    "colors": { "bg": "#fbf3ef", "fg": "#3b2a2a", "accent": "#b4786b" },
+    "fonts": { "heading": "cormorant-garamond", "body": "dm-sans" }
+  },
+  "gallery": { "layout": "masonry", "columns": 3, "ratio": "4/5" },
+  "palettes": [
+    { "name": "Peony",     "colors": { "bg": "#fbf3ef", "fg": "#3b2a2a", "accent": "#b4786b" } },
+    { "name": "Garden",    "colors": { "bg": "#f2f4ee", "fg": "#2c3a2c", "accent": "#6f8a6a" } },
+    { "name": "Lavender",  "colors": { "bg": "#f4f1f8", "fg": "#2f2a3d", "accent": "#8b78b5" } },
+    { "name": "Champagne", "colors": { "bg": "#f8f1e4", "fg": "#3a2f20", "accent": "#a8834a" } },
+    { "name": "Cloud",     "colors": { "bg": "#ffffff", "fg": "#33302e", "accent": "#c48a7d" } }
+  ],
+  "options": [
+    { "key": "gap", "label": "Photo spacing", "type": "range", "min": 4, "max": 40, "step": 2, "default": 16, "unit": "px" },
+    { "key": "shape", "label": "Picture shape (cards, portrait)", "type": "select", "default": "arch", "choices": [["arch", "Arch"], ["rounded", "Rounded"], ["square", "Square"]] },
+    { "key": "italic", "label": "Italic headlines", "type": "select", "default": "yes", "choices": [["yes", "Yes"], ["no", "No"]] }
+  ]
+}

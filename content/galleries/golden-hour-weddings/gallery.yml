@@ -1,0 +1,13 @@
+title: Golden Hour Weddings
+description: Soft evening light, quiet vows and long dances — a selection from the past season.
+date: 2025-06-14
+location: Lake Garda, Italy
+# layout: masonry          # grid | masonry | justified | slideshow  (empty = your template's default)
+# columns: 3
+# photo_downloads: true   # adds a download button (JPEG) to the photo viewer. Off by default — public photos can then be saved easily.
+featured: true            # show on the home page
+photos:                   # order + captions. New files you drop in this folder are added automatically.
+  - { file: 01-first-light.jpg, caption: "First light over the lake" }
+  - { file: 02-the-vows.jpg, caption: "The vows" }
+  - { file: 03-the-aisle.jpg }
+  - { file: 04-confetti.jpg, caption: "Confetti" }

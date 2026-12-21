@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio — Portfolio editor</title>
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header class="top">
+  <strong class="logo">◐ Studio</strong>
+  <span id="status" class="pill" data-s="building">Building…</span>
+  <span class="spacer"></span>
+  <div class="devices" role="group" aria-label="Preview size">
+    <button data-w="100%" class="on" title="Desktop">🖥</button>
+    <button data-w="820px" title="Tablet">▭</button>
+    <button data-w="390px" title="Phone">📱</button>
+  </div>
+  <a class="btn-ghost" id="open-site" href="/" target="_blank" rel="noopener">Open site ↗</a>
+  <button class="primary" id="publish-top">Publish</button>
+</header>
+<div class="layout">
+  <aside class="side">
+    <nav id="tabs" class="tabs"></nav>
+    <div id="panel" class="panel"></div>
+  </aside>
+  <main class="stage"><div id="frameWrap" class="frameWrap"><iframe id="preview" title="Live preview" src="/"></iframe></div></main>
+</div>
+<div id="modal" class="modal" hidden></div>
+<script src="studio.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "Vista",
+  "description": "Cinematic first impression: the menu floats over a full-screen hero picture. Elegant serif headlines, soft rounded buttons. Great for travel and destination weddings.",
+  "defaults": {
+    "colors": { "bg": "#f6f3ee", "fg": "#222120", "accent": "#a2573a" },
+    "fonts": { "heading": "playfair-display", "body": "dm-sans" }
+  },
+  "gallery": { "layout": "masonry", "columns": 3, "ratio": "4/3" },
+  "palettes": [
+    { "name": "Terracotta", "colors": { "bg": "#f6f3ee", "fg": "#222120", "accent": "#a2573a" } },
+    { "name": "Ocean",      "colors": { "bg": "#f1f5f6", "fg": "#14282e", "accent": "#2c6e7f" } },
+    { "name": "Forest",     "colors": { "bg": "#f3f4ef", "fg": "#1c261f", "accent": "#4c6b4f" } },
+    { "name": "Dusk",       "colors": { "bg": "#1c1b24", "fg": "#ecebf2", "accent": "#e09f7d" } },
+    { "name": "Stone",      "colors": { "bg": "#ffffff", "fg": "#1a1a1a", "accent": "#7a6a58" } }
+  ],
+  "options": [
+    { "key": "gap", "label": "Photo spacing", "type": "range", "min": 2, "max": 40, "step": 2, "default": 12, "unit": "px" },
+    { "key": "headerOverlay", "label": "Menu over hero picture", "type": "select", "default": "yes", "choices": [["yes", "Yes (transparent)"], ["no", "No (solid bar)"]] },
+    { "key": "buttons", "label": "Buttons", "type": "select", "default": "pill", "choices": [["pill", "Rounded"], ["square", "Square"]] }
+  ]
+}

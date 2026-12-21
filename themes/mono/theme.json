@@ -1,0 +1,21 @@
+{
+  "name": "Mono",
+  "description": "Minimal and photo-first. Slim sticky bar, tight edge-to-edge grids, picture tiles with hover titles. Neutral black & white.",
+  "defaults": {
+    "colors": { "bg": "#ffffff", "fg": "#111111", "accent": "#111111" },
+    "fonts": { "heading": "inter", "body": "inter" }
+  },
+  "gallery": { "layout": "justified", "columns": 3, "ratio": "3/2" },
+  "palettes": [
+    { "name": "Paper",    "colors": { "bg": "#ffffff", "fg": "#111111", "accent": "#111111" } },
+    { "name": "Concrete", "colors": { "bg": "#e8e8e6", "fg": "#161616", "accent": "#161616" } },
+    { "name": "Ink",      "colors": { "bg": "#111111", "fg": "#f2f2f0", "accent": "#f2f2f0" } },
+    { "name": "Signal",   "colors": { "bg": "#ffffff", "fg": "#111111", "accent": "#e4412b" } },
+    { "name": "Warm",     "colors": { "bg": "#f1ede6", "fg": "#1d1b18", "accent": "#1d1b18" } }
+  ],
+  "options": [
+    { "key": "gap", "label": "Photo spacing", "type": "range", "min": 0, "max": 24, "step": 2, "default": 4, "unit": "px" },
+    { "key": "hover", "label": "Tile hover effect", "type": "select", "default": "color", "choices": [["color", "Black & white → colour"], ["zoom", "Slow zoom"], ["none", "None"]] },
+    { "key": "stickyHeader", "label": "Menu bar", "type": "select", "default": "sticky", "choices": [["sticky", "Stays on top while scrolling"], ["static", "Scrolls away"]] }
+  ]
+}

@@ -1,0 +1,157 @@
+# ═══════════════════════════════════════════════════════════════════════════
+#  YOUR WEBSITE — main settings
+#  Edit the values after the colon. Save → your site updates.
+#  Lines starting with # are comments (notes for you), they are ignored.
+# ═══════════════════════════════════════════════════════════════════════════
+
+title: Your Name Photography # shown in the browser tab, Google results, share previews
+tagline: Wedding & travel photographer # one line under your name in search results
+# ~150 characters, shown in Google results and when sharing links
+description: >-
+  Wedding and travel photography with a calm, natural and timeless look. Available worldwide.
+language: en # en, de, fr, es, it … (see "labels" below to translate buttons)
+
+# Leave empty on GitHub Pages — the address is detected automatically.
+# Only fill in if you use your own domain, e.g.  https://www.yourname.com
+url: ""
+
+# ─── Look & feel ────────────────────────────────────────────────────────────
+# Template: atelier (light, editorial)  |  noir (dark, sidebar menu)  |  mono (minimal tiles)
+#           vista (menu over a full-screen hero)  |  gazette (magazine)  |  bloom (soft, arches)
+# Switching never touches your photos or texts. Colours/fonts are remembered per template.
+theme: bloom
+
+# Your own tweaks per template (the Studio editor writes this for you):
+design:
+  atelier: {}
+  noir: {}
+  mono: {}
+  vista: {}
+  gazette: {}
+  bloom: {}
+
+# Logo: plain text, or an image (SVG/PNG) placed in content/media/
+logo:
+  text: YOUR NAME
+  image: "" # e.g. media/logo.svg
+  height: 44 # logo image height in pixels
+
+# ─── Menu ───────────────────────────────────────────────────────────────────
+# link = the page name (file name in content/pages, or "galleries", "journal"),
+# "" = home page, or a full https:// address.
+# children: auto → lists all your public galleries in a drop-down.
+nav:
+  - { label: Home, link: "" }
+  - { label: Portfolio, link: galleries, children: auto }
+  - { label: About, link: about }
+  - { label: Services, link: services }
+  - { label: Journal, link: journal }
+  - { label: Contact, link: contact }
+  # Want a "Client login" page where clients type their gallery code? Remove the # on the next line:
+  # - { label: Client login, link: clients }
+
+# ─── Social links (leave empty to hide) ─────────────────────────────────────
+social:
+  instagram: https://instagram.com/yourname
+  facebook: ""
+  pinterest: ""
+  youtube: ""
+  vimeo: ""
+  tiktok: ""
+  linkedin: ""
+  behance: ""
+
+# ─── Contact ────────────────────────────────────────────────────────────────
+contact:
+  email: hello@example.com
+  phone: ""
+  whatsapp: "" # number with country code, e.g. +491701234567
+  location: Based in Berlin · Available worldwide
+  # How the contact form sends messages:
+  #   mailto   → opens the visitor's email app with the message ready (free, no service, always works)
+  #   endpoint → posts to a free form service you set up (Web3Forms, Formspree, Getform …)
+  form: mailto
+  form_endpoint: "" # e.g. https://api.web3forms.com/submit
+  form_hidden: {} # extra fields the service needs, e.g. { access_key: "xxxx" }
+  topics: [ Wedding, Portrait, Travel & commercial, Something else ] # drop-down in the form (remove to hide)
+  show_date: true # ask for the event date
+  show_phone: false
+
+# ─── Pages ──────────────────────────────────────────────────────────────────
+galleries:
+  title: Portfolio # heading of the galleries overview page
+  intro: A selection of weddings, journeys and portraits.
+
+footer:
+  text: "© {year} {title}. All rights reserved."
+
+# ─── Search engines & social sharing ────────────────────────────────────────
+seo:
+  image: "" # share-preview picture, e.g. media/hero-1.jpg (default: your first hero image)
+  twitter: "" # @handle (optional)
+  noindex: false # true = ask search engines not to list the site
+
+# ─── Image quality ──────────────────────────────────────────────────────────
+images:
+  quality: 78 # 60–90. Lower = smaller files
+  widths: [ 480, 960, 1600, 2400 ]
+
+# ─── Translate buttons & labels (optional) ──────────────────────────────────
+labels: {}
+  # Example (German):
+  # prev: Zurück
+  # next: Weiter
+  # send: Nachricht senden
+  # unlock: Galerie öffnen
+  # password: Passwort
+
+# ═══════════════════════════════════════════════════════════════════════════
+#  HOME PAGE — a stack of sections. Re-order, remove or duplicate them freely.
+#  Section types: hero · galleries · featured · text · testimonials · journal · cta
+#  Pictures are referenced by their path inside the "content" folder.
+# ═══════════════════════════════════════════════════════════════════════════
+home:
+  sections:
+    - type: hero
+      images: [ media/hero-1.jpg, media/hero-2.jpg, media/hero-3.jpg ] # 1 image, or several for a slow cross-fade
+      title: Light, love & journeys
+      subtitle: Wedding & travel photography
+      button: { label: View portfolio, link: galleries }
+      height: full # full | tall | medium
+
+    - type: galleries
+      title: Selected work
+      intro: Stories told in natural light.
+      # galleries: [golden-hour-weddings, travel-stories]   # pick & order, or leave out = all "featured" galleries
+      columns: 3
+
+    - type: featured
+      title: Best of
+      layout: masonry # grid | masonry | justified | slideshow
+      columns: 3
+      images:
+        - galleries/golden-hour-weddings/01-first-light.jpg
+        - { image: galleries/golden-hour-weddings/02-the-vows.jpg, caption: "The vows" }
+        - galleries/travel-stories/01-dunes.jpg
+        - galleries/travel-stories/03-pine-forest.jpg
+        - galleries/golden-hour-weddings/05-lakeside.jpg
+        - galleries/travel-stories/07-coast-road.jpg
+
+    - type: text
+      title: Hello, I'm Your Name
+      image: media/about.jpg
+      body: |
+        I photograph weddings and journeys with a quiet, documentary eye — real moments,
+        honest light, nothing staged. Based in Berlin, travelling wherever the story is.
+      button: { label: More about me, link: about }
+
+    - type: testimonials
+      title: Kind words
+      items:
+        - { quote: "She made us feel completely at ease, and the photos are beyond anything we hoped for.", author: "Anna & Tom" }
+        - { quote: "Calm, professional and incredibly talented. Every guest asked who our photographer was.", author: "Julia & Marc" }
+
+    - type: cta
+      title: Let's create something beautiful
+      text: Now booking weddings and travel assignments.
+      button: { label: Get in touch, link: contact }
